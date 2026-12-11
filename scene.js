@@ -14,6 +14,12 @@ try {
   throw error;
 }
 
+let fallenBack = false;
+renderer.debug.onShaderError = () => {
+  if (fallenBack) return;
+  fallenBack = true;
+  stage.classList.add('is-fallback');
+};
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -736,6 +742,7 @@ const easeOut = (k) => 1 - Math.pow(1 - k, 3);
 const clock = new THREE.Clock();
 
 function renderFrame() {
+  if (fallenBack) return;
   const k = easeOut(Math.min(1, intro));
   const camRadius = radius * (1 + (1 - k) * 0.2);
   const camYaw = yaw + (1 - k) * 0.12;
@@ -755,7 +762,7 @@ function loop() {
   const dt = Math.min(0.05, clock.getDelta());
   elapsed += dt;
 
-  if (!visible || document.hidden) return;
+  if (fallenBack || !visible || document.hidden) return;
 
   if (intro < 1) intro = Math.min(1, intro + dt / 1.8);
 

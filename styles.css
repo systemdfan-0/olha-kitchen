@@ -256,3 +256,6 @@ h1, h2, h3, .t-stat { letter-spacing: var(--display-tracking); }
   .stage3d__hint { display: none; }
 }
 
+
+.stage3d.is-fallback canvas { display: none; }
+.stage3d.is-fallback .stage3d__poster { opacity: 1; }
