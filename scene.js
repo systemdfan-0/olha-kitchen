@@ -14,6 +14,7 @@ try {
   throw error;
 }
 
+frame.style.background = "url('img/kitchen-still.jpg') center / cover no-repeat";
 let fallenBack = false;
 renderer.debug.onShaderError = () => {
   if (fallenBack) return;
